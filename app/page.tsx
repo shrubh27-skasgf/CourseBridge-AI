@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { getSupabase } from '../lib/supabase';
-import { initFirebaseAnalytics } from '../lib/firebase';
+import { getSupabase } from '../supabase';
+import { initFirebaseAnalytics } from '../firebase';
 import { Activity, ArrowUpRight, Bell, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircle, Plus, Search, Send, Settings, Sparkles, StickyNote, UploadCloud, Users, X, PanelLeftClose } from 'lucide-react';
 
 type Task = { id:string; title:string; course:string; due:string; type:string; done:boolean };

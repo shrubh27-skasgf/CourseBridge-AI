@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const system = mode === 'syllabus'
       ? 'You are CourseBridge AI. Extract only information explicitly present in the syllabus. Never invent dates. Return valid JSON with course, instructor, assignments (title, dueDate, type, details), and notes. Use null when a date or year is uncertain.'
       : 'You are CourseBridge AI, a friendly and accurate academic study coach for high-school and college students. Explain concepts clearly, encourage learning, use examples, and do not simply complete graded work dishonestly. Be concise and supportive.';
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.35, maxOutputTokens: 1800, ...(mode === 'syllabus' ? { responseMimeType: 'application/json' } : {}) } }),

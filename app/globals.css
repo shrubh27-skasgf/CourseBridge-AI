@@ -24,3 +24,10 @@
 .notification-footer{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-top:1px solid #eff2f0;background:#fff;color:#527f78;font-size:10px;font-weight:700;padding:12px 0 2px;margin-top:5px}
 @media(max-width:760px){.notification-panel{right:-45px;width:min(320px,calc(100vw - 24px))}}
 @media(max-width:420px){.notification-panel{right:-40px}}
+
+
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#92958e;font-size:10px;font-weight:700;letter-spacing:.12em}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e8e9e3}
+.google-auth-btn{width:100%;min-height:46px;border:1px solid #dedfd8;border-radius:12px;background:#fff;color:#30332f;font:600 14px inherit;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;transition:background .18s,border-color .18s}
+.google-auth-btn:hover{background:#f8f9f6;border-color:#c9ccc2}
+.google-g{font:bold 19px Arial,sans-serif;color:#4285f4}

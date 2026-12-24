@@ -66,3 +66,8 @@
 .welcome-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .username-greeting{display:inline-flex;align-items:center;max-width:100%;padding:6px 11px;border:1px solid #dce9e2;border-radius:999px;background:#edf5f0;color:#527f70;font:700 12px 'DM Sans',sans-serif;letter-spacing:0;overflow-wrap:anywhere}
 @media(max-width:520px){.auth-modal .modal-head p{font-size:11px}.username-greeting{font-size:10px;padding:5px 9px}.welcome-title{gap:7px}}
+
+/* Keep the OTP placeholder fully readable inside the code field */
+.auth-modal .otp-field{width:100%;min-width:0;max-width:100%;letter-spacing:6px}
+.auth-modal .otp-field::placeholder{font-size:13px;letter-spacing:0;color:#92958e;opacity:1}
+@media(max-width:520px){.auth-modal .otp-field::placeholder{font-size:12px}}

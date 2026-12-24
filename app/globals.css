@@ -71,3 +71,21 @@
 .auth-modal .otp-field{width:100%;min-width:0;max-width:100%;letter-spacing:6px}
 .auth-modal .otp-field::placeholder{font-size:13px;letter-spacing:0;color:#92958e;opacity:1}
 @media(max-width:520px){.auth-modal .otp-field::placeholder{font-size:12px}}
+
+/* Final override: compact OTP placeholder, independent of the large typed-code style */
+.auth-modal input.otp-field::placeholder{
+  font-size:10px !important;
+  line-height:1.2 !important;
+  letter-spacing:0 !important;
+  word-spacing:0 !important;
+  white-space:nowrap !important;
+  opacity:1 !important;
+  color:#92958e !important;
+}
+.auth-modal input.otp-field{
+  font-size:20px;
+  letter-spacing:6px;
+}
+@media(max-width:520px){
+  .auth-modal input.otp-field::placeholder{font-size:9px !important}
+}

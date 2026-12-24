@@ -46,3 +46,7 @@ create policy "Users read own or shared notes" on public.notes for select using 
 create policy "Users create own notes" on public.notes for insert with check (auth.uid() = user_id);
 create policy "Users update own notes" on public.notes for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "Users delete own notes" on public.notes for delete using (auth.uid() = user_id);
+
+-- CourseBridge account usernames (safe to run more than once).
+alter table public.profiles add column if not exists username text;
+create unique index if not exists profiles_username_unique on public.profiles (lower(username)) where username is not null;

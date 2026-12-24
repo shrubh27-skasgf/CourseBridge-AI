@@ -89,3 +89,22 @@
 @media(max-width:520px){
   .auth-modal input.otp-field::placeholder{font-size:9px !important}
 }
+/* Laptop readability: slightly larger UI and fuller use of the available workspace. */
+@media (min-width:761px){
+  body{font-size:15px}
+  .content{max-width:none;padding:36px 42px 54px}
+  .topbar{height:68px;padding:0 42px}
+  .welcome-row h1{font-size:29px}
+  .subheading{font-size:12px}
+  .panel{padding:20px}
+  .panel-head h2,.chat-header h2{font-size:15px}
+  .panel-head p{font-size:11px}
+  .stat-card{padding:16px 17px;min-height:116px}
+  .stat-card strong{font-size:27px}
+  .task-row{padding:14px 0}
+  .task-main b,.calendar-item>div:nth-child(2) b{font-size:11px}
+  .task-main small,.calendar-item>div:nth-child(2) small{font-size:10px}
+  .course-card{padding:15px}
+  .course-card>b{font-size:11px}
+  .course-card>small{font-size:10px}
+}

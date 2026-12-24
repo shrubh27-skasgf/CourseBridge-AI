@@ -56,3 +56,13 @@
 .auth-modal{max-width:430px}.auth-modal .primary-btn:disabled{opacity:.6;cursor:wait}.otp-field{text-align:center;font-size:21px;letter-spacing:6px;padding:15px}.resend-code{margin:9px auto 0;display:flex}.landing-toast{position:fixed;bottom:22px;right:22px;z-index:80;background:#29463a;color:#fff;padding:12px 16px;border-radius:9px;font-size:11px;box-shadow:0 8px 25px #1d332733;display:flex;gap:12px;align-items:center}.landing-toast button{border:0;background:none;color:#fff;display:grid;place-items:center}
 @media(max-width:800px){.landing-main{padding:20px 20px}.landing-hero{grid-template-columns:1fr;gap:25px;padding:35px 0 45px}.landing-copy h1{font-size:46px}.landing-preview{max-width:550px;margin:auto;width:100%}.landing-sections{grid-template-columns:1fr;gap:25px}.landing-cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.landing-nav{height:66px;padding:0 17px}.landing-main{padding:12px 17px}.landing-copy h1{font-size:39px;letter-spacing:-1.6px}.landing-copy>p{font-size:13px}.landing-actions{gap:8px}.landing-proof{display:grid;gap:9px}.preview-body{padding:19px}.preview-note{right:0;font-size:9px}.landing-sections{padding:40px 0 30px}.landing-sections h2{font-size:23px}.landing-cards{grid-template-columns:1fr}.landing-footer{display:grid;gap:6px}.modal{padding:18px}}
+
+/* OTP readability and personalized greeting */
+.auth-modal .modal-head{min-width:0}
+.auth-modal .modal-head>div{min-width:0;flex:1}
+.auth-modal .modal-head p{max-width:100%;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
+.auth-modal label{line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.auth-modal .resend-code{white-space:normal;text-align:center;line-height:1.5}
+.welcome-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.username-greeting{display:inline-flex;align-items:center;max-width:100%;padding:6px 11px;border:1px solid #dce9e2;border-radius:999px;background:#edf5f0;color:#527f70;font:700 12px 'DM Sans',sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+@media(max-width:520px){.auth-modal .modal-head p{font-size:11px}.username-greeting{font-size:10px;padding:5px 9px}.welcome-title{gap:7px}}

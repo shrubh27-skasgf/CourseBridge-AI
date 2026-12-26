@@ -50,3 +50,14 @@ create policy "Users delete own notes" on public.notes for delete using (auth.ui
 -- CourseBridge account usernames (safe to run more than once).
 alter table public.profiles add column if not exists username text;
 create unique index if not exists profiles_username_unique on public.profiles (lower(username)) where username is not null;
+
+-- CourseBridge cloud workspace: keeps the existing app data synced per signed-in student.
+create table if not exists public.student_workspaces (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.student_workspaces enable row level security;
+drop policy if exists "Students manage their own workspace" on public.student_workspaces;
+create policy "Students manage their own workspace" on public.student_workspaces
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

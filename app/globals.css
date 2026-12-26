@@ -112,7 +112,7 @@
 /* All products menu */
 .products-menu{position:relative}
 .products-trigger{display:flex;align-items:center;gap:6px;border:1px solid #e5ebe7;background:#fff;color:#496b5d;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700;white-space:nowrap}
-.products-dropdown{position:absolute;top:calc(100% + 8px);left:0;width:205px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #e4ebe6;border-radius:11px;padding:7px;box-shadow:0 16px 38px #20382b20;z-index:60}
+.products-dropdown{position:absolute;top:100%;left:0;width:205px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #e4ebe6;border-radius:11px;padding:7px;box-shadow:0 16px 38px #20382b20;z-index:60}
 .products-dropdown button{width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:7px;padding:9px;color:#52685d;text-align:left;font-size:11px}
 .products-dropdown button:hover{background:#eff5f0;color:#345b49}
 .theme-toggle{font-size:17px}
@@ -129,3 +129,5 @@
 :root[data-theme="dark"] .products-trigger{background:#202a25;color:#d2e5d9;border-color:#435248}
 :root[data-theme="dark"] .products-dropdown button{color:#d2e5d9}
 :root[data-theme="dark"] .products-dropdown button:hover{background:#304238}
+
+.products-dropdown button.selected{background:#edf4f1;color:#345b49;font-weight:700}.products-dropdown .product-open-icon{margin-left:auto;opacity:.55}.products-menu{z-index:70}

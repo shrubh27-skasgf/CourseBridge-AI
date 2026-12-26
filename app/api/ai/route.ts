@@ -23,7 +23,14 @@ export async function POST(request: Request) {
     });
     const result = await response.json();
     if (!response.ok) return NextResponse.json({ error: result?.error?.message || 'Gemini request failed. Check the model and API key.' }, { status: response.status });
-    let text = result.candidates?.[0]?.content?.parts?.map((part: {text?: string}) => part.text || '').join('') || '';\n    if (mode === 'chat') text = text.replace(/\\$\\$?/g, '').replace(/^\\s{0,3}#{1,6}\\s+/gm, '').replace(/\\*\\*(.*?)\\*\\*/g, '$1').trim();
+    let text = result.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || '').join('') || '';
+    if (mode === 'chat') {
+      text = text
+        .replace(/\$\$?/g, '')
+        .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .trim();
+    }
     if (!text) return NextResponse.json({ error: 'Gemini returned an empty response. Please try again.' }, { status: 502 });
     return NextResponse.json({ text, model });
   } catch {

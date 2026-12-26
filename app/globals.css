@@ -108,3 +108,24 @@
   .course-card>b{font-size:11px}
   .course-card>small{font-size:10px}
 }
+
+/* All products menu */
+.products-menu{position:relative}
+.products-trigger{display:flex;align-items:center;gap:6px;border:1px solid #e5ebe7;background:#fff;color:#496b5d;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.products-dropdown{position:absolute;top:calc(100% + 8px);left:0;width:205px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #e4ebe6;border-radius:11px;padding:7px;box-shadow:0 16px 38px #20382b20;z-index:60}
+.products-dropdown button{width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:7px;padding:9px;color:#52685d;text-align:left;font-size:11px}
+.products-dropdown button:hover{background:#eff5f0;color:#345b49}
+.theme-toggle{font-size:17px}
+.grade-form{display:grid;grid-template-columns:1.2fr 1.5fr .8fr .8fr auto;gap:8px;margin:16px 0}
+@media(max-width:900px){.grade-form{grid-template-columns:1fr 1fr}.products-trigger{font-size:10px;padding:8px}}
+@media(max-width:520px){.products-trigger{font-size:0;padding:8px}.products-trigger svg{width:16px;height:16px}.grade-form{grid-template-columns:1fr}}
+/* Dark theme */
+:root[data-theme="dark"] body{background:#151b18;color:#e5eee8}
+:root[data-theme="dark"] .app-shell,:root[data-theme="dark"] .main,:root[data-theme="dark"] .content{background:#151b18;color:#e5eee8}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] .course-card,:root[data-theme="dark"] .note-card,:root[data-theme="dark"] .notification-panel,:root[data-theme="dark"] .products-dropdown{background:#202a25;color:#e5eee8;border-color:#35443b}
+:root[data-theme="dark"] .breadcrumb,:root[data-theme="dark"] .panel-head h2,:root[data-theme="dark"] .task-main b,:root[data-theme="dark"] .calendar-item b,:root[data-theme="dark"] .course-card>b,:root[data-theme="dark"] .note-card h3{color:#e5eee8}
+:root[data-theme="dark"] .panel p,:root[data-theme="dark"] .subheading,:root[data-theme="dark"] .task-main small,:root[data-theme="dark"] .calendar-item small{color:#a9b8ae}
+:root[data-theme="dark"] .field,:root[data-theme="dark"] input,:root[data-theme="dark"] textarea{background:#18211c;color:#e5eee8;border-color:#435248}
+:root[data-theme="dark"] .products-trigger{background:#202a25;color:#d2e5d9;border-color:#435248}
+:root[data-theme="dark"] .products-dropdown button{color:#d2e5d9}
+:root[data-theme="dark"] .products-dropdown button:hover{background:#304238}

@@ -358,10 +358,3 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacin
 @media(max-width:760px){.planner-hero{grid-template-columns:1fr;padding:25px 23px}.planner-hero-metric{display:none}.planner-summary{gap:8px}.planner-summary article{padding:12px 9px;gap:8px}.planner-summary article b{font-size:12px}.planner-calendar{padding:17px 13px}.planner-week-strip{gap:4px}.planner-day{min-height:70px}.planner-day b{font-size:16px}.planner-bottom-grid{grid-template-columns:1fr}.planner-section-head h3{font-size:15px}}
 
 /* CourseBridge browser voice tutor */
-.voice-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 15px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
-.voice-tools>div{display:grid;gap:4px;flex:1;min-width:150px}.voice-tools>div b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:11px}.voice-tools>div small{color:var(--muted);font-size:9px}
-.voice-mic,.voice-stop{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:800;cursor:pointer}
-.voice-mic{background:#5b5ce2;color:#fff}.voice-mic:disabled,.voice-stop:disabled{opacity:.5;cursor:not-allowed}.voice-mic.listening{background:#c34f65;animation:voicePulse 1.4s infinite}.voice-stop{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
-.voice-error{margin:-5px 0 12px;color:#c34f65;font-size:10px}.speak-message{display:inline-flex;vertical-align:middle;margin-left:9px;padding:5px;border:0;border-radius:6px;background:var(--surface-soft);color:#6263dc;cursor:pointer}
-@keyframes voicePulse{50%{box-shadow:0 0 0 5px #c34f6525}}
-@media(max-width:520px){.voice-tools{align-items:stretch}.voice-tools>div{flex-basis:100%}.voice-mic,.voice-stop{flex:1}}

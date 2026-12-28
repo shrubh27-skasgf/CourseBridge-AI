@@ -358,3 +358,34 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacin
 @media(max-width:760px){.planner-hero{grid-template-columns:1fr;padding:25px 23px}.planner-hero-metric{display:none}.planner-summary{gap:8px}.planner-summary article{padding:12px 9px;gap:8px}.planner-summary article b{font-size:12px}.planner-calendar{padding:17px 13px}.planner-week-strip{gap:4px}.planner-day{min-height:70px}.planner-day b{font-size:16px}.planner-bottom-grid{grid-template-columns:1fr}.planner-section-head h3{font-size:15px}}
 
 /* CourseBridge browser voice tutor */
+
+
+/* Hover-driven CourseBridge product mega menu */
+.products-menu{position:relative}
+.products-trigger{display:inline-flex;align-items:center;gap:9px;transition:background .18s,border-color .18s,color .18s}
+.products-trigger svg{transition:transform .2s}
+.products-trigger.is-open svg{transform:rotate(180deg)}
+.products-trigger.is-open{background:#eeedff;border-color:#d9d7ff;color:#4f50c9}
+.products-mega{position:absolute;z-index:1000;top:calc(100% + 13px);right:-18px;width:min(940px,calc(100vw - 36px));padding:23px 25px 16px;border:1px solid rgba(255,255,255,.18);border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(119,88,238,.35),transparent 34%),linear-gradient(125deg,#211b50 0%,#292052 52%,#35213f 100%);color:#fff;box-shadow:0 25px 70px rgba(21,16,58,.32);animation:megaIn .16s ease-out;max-height:min(78vh,720px);overflow:auto}
+@keyframes megaIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.mega-intro{display:flex;flex-direction:column;gap:5px;padding:1px 5px 18px;border-bottom:1px solid rgba(255,255,255,.13)}
+.mega-intro>span{font-size:9px;font-weight:900;letter-spacing:2px;color:#a9a4ff}
+.mega-intro>b{font:800 19px Manrope,sans-serif;letter-spacing:-.4px;color:#fff}
+.mega-intro>small{font-size:11px;color:#c6c2df}
+.mega-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:18px 0 15px}
+.mega-group{min-width:0}
+.mega-group h3{font:800 9px Manrope,sans-serif;letter-spacing:1.8px;margin:0 0 10px;padding-left:3px;color:#ffd04a}
+.mega-ai h3{color:#5fe0ce}.mega-progress h3{color:#f18ab7}
+.mega-group button{width:100%;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 8px;margin:2px 0;border:1px solid transparent;border-radius:12px;background:transparent;color:#fff;transition:background .16s,border-color .16s,transform .16s}
+.mega-group button:hover,.mega-group button.selected{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.15);transform:translateX(2px)}
+.mega-icon{flex:0 0 36px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#6655e8,#5140c9);color:#fff}
+.mega-ai .mega-icon{background:linear-gradient(145deg,#14bfa7,#087e91)}.mega-progress .mega-icon{background:linear-gradient(145deg,#e94b93,#bd3479)}
+.mega-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.mega-copy b{font:750 11px Manrope,sans-serif;color:#fff}
+.mega-copy small{font-size:9px;line-height:1.45;color:#d0cce4}
+.mega-arrow{flex:0 0 auto;color:#b7b0e8;opacity:0;transition:opacity .15s}
+.mega-group button:hover .mega-arrow,.mega-group button.selected .mega-arrow{opacity:1}
+.mega-footer{display:flex;align-items:center;gap:8px;padding:13px 5px 0;border-top:1px solid rgba(255,255,255,.13);font-size:10px;color:#c7c2e1}
+.mega-footer svg{color:#f6c94a}
+@media(max-width:900px){.products-mega{right:-75px;width:min(760px,calc(100vw - 28px))}.mega-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.mega-progress{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.mega-progress h3{grid-column:1/-1}}
+@media(max-width:600px){.products-mega{position:fixed;top:76px;left:10px;right:10px;width:auto;max-height:calc(100vh - 90px);padding:17px 14px 13px;border-radius:17px}.mega-groups{grid-template-columns:1fr;gap:10px;padding-top:13px}.mega-progress{grid-column:auto;display:block}.mega-group button{padding:8px 6px}.mega-copy small{font-size:9px}.mega-intro>b{font-size:16px}}

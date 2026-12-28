@@ -225,3 +225,39 @@ def recommendations(payload: LearningInsightsRequest):
         "method": "performance_based_rules",
         "note": "Recommendations are based only on the signals submitted in this request.",
     }
+
+
+class TimeTrainingExample(BaseModel):
+    assignment_type: Literal["homework", "quiz", "test", "project", "essay", "reading", "other"]
+    difficulty: int = Field(ge=1, le=5)
+    estimated_workload: int = Field(ge=1, le=5)
+    actual_minutes: int = Field(ge=5, le=1440)
+
+
+class PersonalizedTimeRequest(BaseModel):
+    assignment_type: Literal["homework", "quiz", "test", "project", "essay", "reading", "other"]
+    difficulty: int = Field(ge=1, le=5)
+    estimated_workload: int = Field(ge=1, le=5)
+    training_examples: list[TimeTrainingExample] = Field(min_length=3, max_length=500)
+
+
+@app.post("/predict/personalized-time")
+def personalized_time(payload: PersonalizedTimeRequest):
+    """K-nearest-neighbors regression over student-provided completion history."""
+    type_order = ["homework", "quiz", "test", "project", "essay", "reading", "other"]
+    query = [type_order.index(payload.assignment_type), payload.difficulty, payload.estimated_workload]
+    ranked = []
+    for example in payload.training_examples:
+        features = [type_order.index(example.assignment_type), example.difficulty, example.estimated_workload]
+        distance = sum((a - b) ** 2 for a, b in zip(query, features)) ** 0.5
+        ranked.append((distance, example.actual_minutes))
+    neighbors = sorted(ranked, key=lambda item: item[0])[:min(5, len(ranked))]
+    weights = [1 / (distance + 0.25) for distance, _ in neighbors]
+    estimate = round(sum(weight * minutes for weight, (_, minutes) in zip(weights, neighbors)) / sum(weights))
+    return {
+        "estimated_minutes": max(5, min(1440, estimate)),
+        "method": "student_history_knn_regression",
+        "training_examples": len(payload.training_examples),
+        "neighbors_used": len(neighbors),
+        "note": "Personalized estimate from the student's own recorded completion history; evaluate with held-out examples and MAE."
+    }

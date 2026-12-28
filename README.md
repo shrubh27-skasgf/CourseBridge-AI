@@ -1,32 +1,45 @@
 # CourseBridge AI
 
-**Your all-in-one AI-powered academic companion.**
+CourseBridge AI is a student-built academic workspace for high-school and college students. It brings courses, assignments, notes, study support, learning analytics, and transparent ML experiments together.
 
-CourseBridge AI is an educational platform designed to help high school and college students organize their academic lives, manage assignments, plan their schedules, and study more effectively with AI.
+## Student features
+- Course, assignment, calendar, notes, and grade management.
+- AI Study Buddy, syllabus organization, quizzes, flashcards, and study planning.
+- **Student Insights:** progress trends and topic-level learning records.
+- **Personalized recommendations:** highlights topics with lower recorded performance.
+- **Adaptive practice:** quiz generation receives learning-history guidance and adjusts its focus.
+- **Workload analysis:** surfaces deadlines and potentially heavy periods.
+- **Assignment-time estimation:** a transparent starter baseline, then a student-history K-nearest-neighbors (KNN) regressor after at least three real completion-time examples.
+- **Research & Experiments:** documents model methods, limitations, sample sizes, and evaluation plans.
 
-## Planned Features
+## Machine-learning methodology
+The personalized assignment-time endpoint uses KNN regression. Features are assignment type, difficulty, and estimated workload; the target is the student's recorded actual completion time. The model uses up to five nearest examples with distance weighting. It requires at least three examples and should be evaluated on held-out records using mean absolute error (MAE). The app labels the initial estimate as a baseline until enough personal examples exist.
 
-- **Student Dashboard:** A centralized place to manage academic activities.
-- **Course Management:** Organize classes and course materials.
-- **Assignment Planner:** Track assignments, deadlines, and priorities.
-- **Smart Calendar:** Keep track of important academic dates.
-- **AI Study Buddy:** Get help understanding topics and studying.
-- **Syllabus Organizer:** Upload syllabi and identify assignments and due dates.
-- **Student Notes Community:** Share and discover educational notes.
+Other features are deliberately labeled separately:
+- Workload risk is deadline/effort rule-based analysis.
+- Learning analytics summarize recorded scores.
+- Quiz guidance uses recorded topic performance as adaptive prompting, not a separately trained deep-learning model.
+
+Do not claim accuracy or improvement until experiments have been run and results recorded. Collect only learning data the student has permission to use.
 
 ## Technology
+- Next.js 15 / React 19
+- Supabase authentication and workspace persistence
+- Google Gemini for study assistance and quiz generation
+- FastAPI ML service hosted on Render
+- KNN regression implemented in the ML service
+- Vercel, GitHub
 
-- Next.js / React
-- Supabase
-- Google Gemini AI
-- Firebase
-- Vercel
-- GitHub
+## Environment
+Set the existing Supabase and Gemini variables as documented in `env.example`. For personalized time prediction, set the server-side Vercel environment variable `ML_SERVICE_URL` to the deployed Render service URL (for example, `https://your-service.onrender.com`). Do not prefix this URL with `NEXT_PUBLIC_`.
 
-## Project Goal
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-Our goal is to make academic organization easier, more accessible, and more effective for students through artificial intelligence.
+The ML service can be run from `ml-service` with `pip install -r requirements.txt` and `uvicorn main:app --reload`.
 
 ---
-
 *CourseBridge AI — Connecting students to smarter learning.*

@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: mode === 'quiz' ? 0.2 : 0.45, maxOutputTokens: mode === 'quiz' ? 3500 : 1800, ...(mode === 'syllabus' || mode === 'quiz' ? { responseMimeType: 'application/json' } : {}) } }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: mode === 'chat' && Array.isArray(body.history) && body.history.length ? body.history.slice(-12).filter((item: any) => (item?.role === 'user' || item?.role === 'model') && typeof item?.text === 'string').map((item: any) => ({ role: item.role, parts: [{ text: item.text.slice(0, 5000) }] })) : [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: mode === 'quiz' ? 0.2 : 0.45, maxOutputTokens: mode === 'quiz' ? 3500 : 1800, ...(mode === 'syllabus' || mode === 'quiz' ? { responseMimeType: 'application/json' } : {}) } }),
     });
     const result = await response.json();
     if (!response.ok) return NextResponse.json({ error: result?.error?.message || 'Gemini request failed. Check the model and API key.' }, { status: response.status });

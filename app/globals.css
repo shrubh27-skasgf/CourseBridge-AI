@@ -498,3 +498,7 @@ body{background:var(--bg);color:var(--ink)}
 .chat-workspace .chat-panel{min-width:0}
 .chat-workspace .chat-messages{min-height:360px}
 @media(max-width:760px){.chat-workspace{grid-template-columns:1fr;min-height:0}.chat-history{max-height:180px}.chat-history-head{position:sticky;top:0;background:#f5f2ff;z-index:1}.chat-history-item{padding:8px}.chat-workspace .chat-messages{min-height:280px}}
+
+.course-card-actions,.note-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.danger-text{color:#bd4776!important}
+.course-card-actions .subtle-btn,.note-actions .subtle-btn{font-size:11px;padding:7px 10px}

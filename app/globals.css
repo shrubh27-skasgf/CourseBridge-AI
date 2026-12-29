@@ -483,3 +483,18 @@ body{background:var(--bg);color:var(--ink)}
 :root[data-theme="dark"] .landing-signin,:root[data-theme="dark"] .google-auth-btn{background:#2b2342;color:#f0edff;border-color:#493d65}
 :root[data-theme="dark"] .field{background:#19142b;color:#f0edff;border-color:#44385e}
 :root[data-theme="dark"] .task-row,:root[data-theme="dark"] .calendar-item{border-color:#393052}
+
+
+/* Study Buddy conversation history */
+.chat-workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:16px;align-items:stretch;min-height:650px}
+.chat-history{background:#f5f2ff;border:1px solid #e7e0f7;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:760px;overflow:auto}
+.chat-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px 10px;border-bottom:1px solid #e5def4;margin-bottom:4px}
+.chat-history-head>b{font-size:13px;color:#30264e}
+.chat-history-head .primary-btn{padding:8px 10px;font-size:11px;white-space:nowrap}
+.chat-history-item{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:1px solid transparent;border-radius:11px;background:transparent;color:#655d7e;text-align:left;font-size:11px;cursor:pointer}
+.chat-history-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chat-history-item:hover,.chat-history-item.active{background:#fff;border-color:#ded5f6;color:#5e48c8}
+.chat-history-empty{font-size:11px;line-height:1.6;color:#8b829e;padding:8px}
+.chat-workspace .chat-panel{min-width:0}
+.chat-workspace .chat-messages{min-height:360px}
+@media(max-width:760px){.chat-workspace{grid-template-columns:1fr;min-height:0}.chat-history{max-height:180px}.chat-history-head{position:sticky;top:0;background:#f5f2ff;z-index:1}.chat-history-item{padding:8px}.chat-workspace .chat-messages{min-height:280px}}

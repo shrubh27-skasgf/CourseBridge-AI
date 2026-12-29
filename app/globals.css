@@ -502,3 +502,86 @@ body{background:var(--bg);color:var(--ink)}
 .course-card-actions,.note-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .danger-text{color:#bd4776!important}
 .course-card-actions .subtle-btn,.note-actions .subtle-btn{font-size:11px;padding:7px 10px}
+
+
+/* CourseBridge visual polish — cohesive dashboard, calmer surfaces, responsive layouts */
+:root{--ink:#252044;--muted:#77718f;--line:#e9e5f3;--bg:#f7f6fc;--purple:#6650d9;--purple-dark:#4c37b8;--teal:#16a18e;--rose:#d65a98}
+body{background:radial-gradient(ellipse at 88% 0%,#f0edff 0,transparent 28%),var(--bg);letter-spacing:-.01em}
+.sidebar{box-shadow:8px 0 30px #30245b06;padding-top:23px}
+.brand{padding-bottom:29px}
+.brand-mark{border-radius:12px}
+.nav-item{position:relative;min-height:41px;border-radius:10px;font-size:12px}
+.nav-item.active{font-weight:750}
+.topbar{box-shadow:0 4px 18px #30245b05;backdrop-filter:blur(14px)}
+.searchbox{border-radius:11px;background:#f8f7fc;border-color:#ece8f5}
+.content{padding-top:34px;padding-bottom:60px}
+.welcome-row{margin-bottom:25px}
+.welcome-row h1{font-size:29px;letter-spacing:-1.15px}
+.subheading{font-size:12px}
+.primary-btn{border-radius:10px;padding:11px 16px;font-size:11px}
+.panel,.stat-card,.course-card,.note-card{border-radius:15px;border-color:#eae6f3;box-shadow:0 5px 18px #33265b06}
+.panel{padding:20px}
+.panel-head{margin-bottom:19px}
+.panel-head h2,.chat-header h2{font-size:15px}
+.panel-head p{font-size:11px;line-height:1.5}
+.stats-grid{gap:14px;margin-bottom:17px}
+.stat-card{padding:17px;min-height:116px}
+.stat-card strong{font-size:27px}
+.stat-card small{font-size:10px}
+.stat-icon{width:34px;height:34px;border-radius:11px}
+.dashboard-grid{gap:16px;margin-bottom:17px}
+.task-row{padding:14px 0}
+.task-main b,.calendar-item>div:nth-child(2) b{font-size:11px}
+.task-main small,.calendar-item>div:nth-child(2) small{font-size:10px}
+.ai-card{border-radius:16px;min-height:275px;padding:20px}
+.ai-card h2{font-size:21px}
+.ai-card>p{font-size:10px;line-height:1.65}
+.course-grid,.notes-grid{gap:14px}
+.course-card{padding:16px;border-radius:13px}
+.course-card>b{font-size:11px}
+.course-card>small{font-size:10px}
+.course-progress{height:6px;border-radius:99px}
+.date-tile{width:44px;height:46px;border-radius:11px}
+.calendar-item{padding:13px 0}
+.status-done,.status-open{border-radius:99px;padding:6px 10px;font-weight:700}
+.text-btn,.subtle-btn{font-size:10px}
+.chat-workspace{gap:17px}
+.chat-history{background:#f3f0ff;border-color:#e8e1f8;border-radius:16px}
+.chat-history-head>b{font-size:13px}
+.chat-panel{border-radius:16px}
+.chat-header{padding:19px 22px}
+.chat-messages{background:linear-gradient(180deg,#fff,#faf9ff);padding:27px;min-height:390px}
+.bubble{font-size:12px;border-radius:5px 14px 14px 14px;padding:12px 15px}
+.message.user .bubble{border-radius:14px 5px 14px 14px}
+.chat-compose{border-radius:13px;padding:6px}
+.chat-compose input{font-size:12px}
+.chat-compose button{border-radius:9px}
+.suggestions button{font-size:10px;padding:8px 12px}
+.modal{border-radius:18px;padding:25px}
+.field{border-radius:10px;padding:11px 12px;font-size:11px}
+.empty-state{padding:35px 20px}
+.empty-state b{font-size:14px}
+.empty-state p{font-size:11px}
+.course-card,.stat-card,.panel,.note-card,.primary-btn,.nav-item,.icon-btn{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.panel:hover,.stat-card:hover{box-shadow:0 9px 25px #33265b0b}
+.primary-btn:focus-visible,.nav-item:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8c78ef55;outline-offset:2px}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 88% 0%,#2a2050 0,transparent 30%),#151126}
+:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .topbar{background:#1d1731;border-color:#393052}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] .course-card,:root[data-theme="dark"] .note-card,:root[data-theme="dark"] .modal{background:#211b36;border-color:#393052;color:#f0edff}
+:root[data-theme="dark"] .chat-history{background:#1c1730;border-color:#393052}
+:root[data-theme="dark"] .chat-history-head{border-color:#393052}
+:root[data-theme="dark"] .chat-history-head>b,:root[data-theme="dark"] .chat-history-item{color:#d7d0f0}
+:root[data-theme="dark"] .chat-history-item:hover,:root[data-theme="dark"] .chat-history-item.active{background:#30264d;border-color:#4b3d70;color:#c6baff}
+:root[data-theme="dark"] .chat-messages{background:linear-gradient(180deg,#211b36,#1c1730)}
+:root[data-theme="dark"] .bubble{background:#302944;border-color:#44385e;color:#f0edff}
+:root[data-theme="dark"] .message.user .bubble{background:#6650d9;border-color:#6650d9;color:#fff}
+:root[data-theme="dark"] .chat-compose{background:#19142b;border-color:#44385e}
+:root[data-theme="dark"] .chat-compose input{background:transparent;color:#f0edff}
+:root[data-theme="dark"] .searchbox{background:#19142b;border-color:#44385e}
+:root[data-theme="dark"] .searchbox input{color:#f0edff}
+:root[data-theme="dark"] .task-row,:root[data-theme="dark"] .calendar-item{border-color:#393052}
+:root[data-theme="dark"] .field{background:#19142b;color:#f0edff;border-color:#44385e}
+@media(max-width:1050px){.content{padding:27px 24px 48px}.topbar{padding:0 25px}.dashboard-grid{grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr)}}
+@media(max-width:760px){.sidebar{padding:22px 16px 17px}.content{padding:24px 16px 42px}.welcome-row{margin-bottom:20px}.welcome-row h1{font-size:25px}.panel{padding:16px}.stats-grid{gap:10px}.stat-card{min-height:105px;padding:13px}.dashboard-grid{grid-template-columns:1fr}.course-grid,.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-workspace{grid-template-columns:1fr}.chat-history{max-height:170px}.chat-messages{padding:18px;min-height:300px}.chat-header{padding:15px}.notification-panel{box-shadow:0 14px 35px #21174425}}
+@media(max-width:420px){.content{padding:20px 12px 36px}.welcome-row h1{font-size:22px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-grid,.notes-grid{grid-template-columns:1fr}.panel{padding:14px}.topbar{padding:0 12px}.searchbox{width:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

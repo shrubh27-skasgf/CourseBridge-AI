@@ -6,7 +6,9 @@ import { Activity, ArrowUpRight, Bell, BookOpen, CalendarDays, Check, CheckCircl
 
 type Task = { id:string; title:string; course:string; due:string; type:string; done:boolean };
 type Course = { id:string; name:string; teacher:string; color:string; code:string };
-type Note = { id:string; title:string; course:string; body:string; shared:boolean; date:string };\ntype ChatMessage = {role:'user'|'assistant';text:string};\ntype ChatConversation = {id:string;title:string;messages:ChatMessage[];updatedAt:string};
+type Note = { id:string; title:string; course:string; body:string; shared:boolean; date:string };
+type ChatMessage = {role:'user'|'assistant';text:string};
+type ChatConversation = {id:string;title:string;messages:ChatMessage[];updatedAt:string};
 const initialCourses:Course[]=[{id:'c1',name:'AP Computer Science A',teacher:'',color:'#7568e8',code:'CSA'},{id:'c2',name:'AP Physics',teacher:'',color:'#279b83',code:'PHY'},{id:'c3',name:'Precalculus G/T',teacher:'',color:'#e39a4b',code:'MATH'}];
 const date=(n:number)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const initialTasks:Task[]=[{id:'t1',title:'Review arrays and ArrayLists',course:'c1',due:date(1),type:'Study',done:false},{id:'t2',title:'Complete momentum problem set',course:'c2',due:date(2),type:'Homework',done:false},{id:'t3',title:'Prepare for unit assessment',course:'c3',due:date(4),type:'Exam prep',done:false},{id:'t4',title:'Read chapter notes',course:'c2',due:date(-1),type:'Reading',done:true}];

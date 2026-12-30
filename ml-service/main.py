@@ -1,4 +1,5 @@
 from datetime import date, datetime
+import os
 from typing import Literal, Optional
 
 from fastapi import FastAPI
@@ -11,15 +12,20 @@ app = FastAPI(
     description="A privacy-conscious API for academic planning and learning insights.",
 )
 
-# Restrict this list to your deployed CourseBridge website origin in Render.
-# During local development, localhost origins are allowed.
+# Configure CORS_ORIGINS in Render with comma-separated deployed app origins.
+# Local development origins remain available for localhost testing.
+configured_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "https://coursebridge-ai.vercel.app").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
+    allow_origins=list(dict.fromkeys([
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "https://coursebridge-ai.vercel.app",
-    ],
+        *configured_origins,
+    ])),
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "Authorization"],
@@ -244,12 +250,18 @@ class PersonalizedTimeRequest(BaseModel):
 @app.post("/predict/personalized-time")
 def personalized_time(payload: PersonalizedTimeRequest):
     """K-nearest-neighbors regression over student-provided completion history."""
-    type_order = ["homework", "quiz", "test", "project", "essay", "reading", "other"]
-    query = [type_order.index(payload.assignment_type), payload.difficulty, payload.estimated_workload]
+    # Assignment type is categorical, not ordinal. Treating the category index
+    # as a number would falsely imply that some assignment types are inherently closer.
     ranked = []
     for example in payload.training_examples:
-        features = [type_order.index(example.assignment_type), example.difficulty, example.estimated_workload]
-        distance = sum((a - b) ** 2 for a, b in zip(query, features)) ** 0.5
+        type_distance = 0.0 if example.assignment_type == payload.assignment_type else 1.0
+        difficulty_distance = (payload.difficulty - example.difficulty) / 4
+        workload_distance = (payload.estimated_workload - example.estimated_workload) / 4
+        distance = (
+            type_distance ** 2
+            + difficulty_distance ** 2
+            + workload_distance ** 2
+        ) ** 0.5
         ranked.append((distance, example.actual_minutes))
     neighbors = sorted(ranked, key=lambda item: item[0])[:min(5, len(ranked))]
     weights = [1 / (distance + 0.25) for distance, _ in neighbors]

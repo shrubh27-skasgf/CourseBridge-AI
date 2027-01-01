@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '../supabase';
 import { initFirebaseAnalytics } from '../firebase';
-import { Activity, ArrowUpRight, Bell, BookOpen, Target, Brain, Timer, NotebookPen, Flame, UserCircle, Scale, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircle, Plus, Search, Send, Settings, Sparkles, StickyNote, UploadCloud, Users, X, PanelLeftClose } from 'lucide-react';
+import { Activity, ArrowUpRight, Bell, BookOpen, Target, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircle, Plus, Search, Send, Settings, Sparkles, StickyNote, UploadCloud, Users, X, PanelLeftClose } from 'lucide-react';
 
 type Task = { id:string; title:string; course:string; due:string; type:string; done:boolean };
 type Course = { id:string; name:string; teacher:string; color:string; code:string };
